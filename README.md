@@ -304,11 +304,17 @@ curl -X DELETE http://localhost:8080/api/students/1 -u your_admin_username:your_
 
 ## 11. Screenshots
 
-> Run the application locally and add screenshots of the Login, Dashboard, Student Directory, Add/Edit Form, and Profile Details pages to `docs/screenshots/` when publishing your portfolio repository.
+### Admin Login
+![EduTrack Admin Login](docs/screenshots/login.png)
 
-- **Public Home & Admin Login** — Clean landing overview and Spring Security login view.
-- **Administrative Dashboard** — Real-time MySQL KPI cards, department progress breakdown, and recent registrations.
-- **Student Directory** — Sidebar navigation, search/filter/sort toolbar, pagination, and delete confirmation modal.
+### Administrative Dashboard
+![EduTrack Dashboard](docs/screenshots/dashboard.png)
+
+### Student Directory
+![EduTrack Student Directory](docs/screenshots/students.png)
+
+### Student Profile Details
+![EduTrack Student Profile](docs/screenshots/student-details.png)
 
 ---
 
