@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Student Profile')}"></head>
+<body>
+
+<div class="app-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('students')}"></aside>
+    <div th:replace="~{fragments/layout :: backdrop}"></div>
+
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar('Student Profile', 'Detailed academic and personal information')}"></header>
+
+        <main class="app-content">
+            <div class="mb-3">
+                <a th:href="@{/students}" class="btn btn-outline-secondary btn-sm">
+                    <i class="fa-solid fa-arrow-left me-1"></i>Back to Directory
+                </a>
+            </div>
+
+            <div class="panel-card overflow-hidden">
+                <div class="profile-banner"></div>
+                <div class="profile-header-body">
+                    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 pb-4 mb-4 border-bottom">
+                        <div class="d-flex align-items-end gap-3">
+                            <div class="student-avatar student-avatar-lg" th:text="${student.initials}">AS</div>
+                            <div class="pt-2">
+                                <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                    <h2 class="h4 fw-bold mb-0" th:text="${student.fullName}">Aarav Sharma</h2>
+                                    <span class="reg-badge" th:text="${student.registrationNumber}">REG-2026-001</span>
+                                </div>
+                                <div class="text-muted small">
+                                    <span class="dept-pill me-1" th:text="${student.department}">Computer Science</span>
+                                    <span th:text="${student.course}">B.Tech CS</span>
+                                    &bull;
+                                    <span th:text="'Year ' + ${student.yearOfStudy}">Year 3</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/students/edit/{id}(id=${student.id})}" class="btn btn-primary btn-sm">
+                                <i class="fa-solid fa-pen me-1"></i>Edit Record
+                            </a>
+                            <button type="button"
+                                    class="btn btn-outline-danger btn-sm"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#deleteStudentModal"
+                                    th:data-student-id="${student.id}"
+                                    th:data-student-name="${student.fullName}"
+                                    th:data-student-reg="${student.registrationNumber}">
+                                <i class="fa-solid fa-trash me-1"></i>Delete
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                    <div class="col-md-6">
+                        <h3 class="h6 text-uppercase text-muted fw-bold mb-3">Academic Details</h3>
+                        <dl class="row mb-0 small">
+                            <dt class="col-sm-5 text-muted mb-2">Student ID</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="'#' + ${student.id}">#1</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Registration No.</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.registrationNumber}">REG-2026-001</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Department</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.department}">Computer Science</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Course</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.course}">B.Tech CS</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Year of Study</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="'Year ' + ${student.yearOfStudy}">Year 3</dd>
+                        </dl>
+                    </div>
+
+                    <div class="col-md-6">
+                        <h3 class="h6 text-uppercase text-muted fw-bold mb-3">Contact &amp; Personal</h3>
+                        <dl class="row mb-0 small">
+                            <dt class="col-sm-5 text-muted mb-2">Email Address</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.email}">student@university.edu</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Phone Number</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.phoneNumber}">+91 9876543210</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Date of Birth</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2">
+                                <span th:text="${#temporals.format(student.dateOfBirth, 'dd MMM yyyy')}">14 May 2004</span>
+                                <span th:if="${student.age != null}" class="text-muted" th:text="' (' + ${student.age} + ' yrs)'"></span>
+                            </dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Address</dt>
+                            <dd class="col-sm-7 fw-semibold mb-2" th:text="${student.address}">Bengaluru</dd>
+
+                            <dt class="col-sm-5 text-muted mb-2">Registered On</dt>
+                            <dd class="col-sm-7 text-muted mb-2" th:text="${#temporals.format(student.createdAt, 'dd MMM yyyy, HH:mm')}">Date</dd>
+                        </dl>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: deleteModal}"></div>
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

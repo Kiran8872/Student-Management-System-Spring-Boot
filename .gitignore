@@ -1,0 +1,39 @@
+# Maven
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-profile.xml
+
+# Environment & Local Secrets
+.env
+.env.*
+*.local.properties
+application-local.properties
+application-prod.properties
+
+# IDEs & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+*~
+
+# Logs & Temp
+*.log
+logs/
+
+# Local Interview & Study Notes
+EduTrack_Complete_Project_Understanding_Guide.md
+EduTrack_Interview_Revision_Notes.md
+
+# OS
+.DS_Store
+Thumbs.db

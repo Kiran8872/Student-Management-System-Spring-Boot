@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+
+<div class="app-wrapper">
+    <aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+    <div th:replace="~{fragments/layout :: backdrop}"></div>
+
+    <div class="app-main">
+        <header th:replace="~{fragments/layout :: topbar('Dashboard', 'Live enrollment statistics and recent student activity')}"></header>
+
+        <main class="app-content">
+            <div th:replace="~{fragments/layout :: alerts}"></div>
+
+            <!-- KPI Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card d-flex align-items-center justify-content-between">
+                        <span class="stat-card-accent accent-blue"></span>
+                        <div>
+                            <div class="stat-label mb-1">Total Students</div>
+                            <div class="stat-value tabular-nums" th:text="${stats.totalStudents}">0</div>
+                            <div class="small text-muted mt-1">Database records</div>
+                        </div>
+                        <div class="stat-icon-box bg-soft-blue">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card d-flex align-items-center justify-content-between">
+                        <span class="stat-card-accent accent-emerald"></span>
+                        <div>
+                            <div class="stat-label mb-1">Active Departments</div>
+                            <div class="stat-value tabular-nums" th:text="${stats.totalDepartments}">0</div>
+                            <div class="small text-muted mt-1">With enrolled students</div>
+                        </div>
+                        <div class="stat-icon-box bg-soft-emerald">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card d-flex align-items-center justify-content-between">
+                        <span class="stat-card-accent accent-amber"></span>
+                        <div>
+                            <div class="stat-label mb-1">Last 7 Days</div>
+                            <div class="stat-value tabular-nums" th:text="${stats.recentRegistrationsCount}">0</div>
+                            <div class="small text-muted mt-1">Recent registrations</div>
+                        </div>
+                        <div class="stat-icon-box bg-soft-amber">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sm-6 col-xl-3">
+                    <div class="stat-card d-flex flex-column justify-content-between">
+                        <span class="stat-card-accent accent-purple"></span>
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="stat-label">Quick Actions</span>
+                            <span class="badge rounded-pill text-bg-light border">Admin</span>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <a th:href="@{/students/new}" class="btn btn-primary btn-sm flex-fill">
+                                <i class="fa-solid fa-user-plus me-1"></i>Register
+                            </a>
+                            <a th:href="@{/students}" class="btn btn-outline-primary btn-sm flex-fill">
+                                <i class="fa-solid fa-list me-1"></i>Directory
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Search Bar -->
+            <div class="panel-card p-3 mb-4">
+                <form th:action="@{/students}" method="get" class="row g-2 align-items-center">
+                    <div class="col-md-7">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white"><i class="fa-solid fa-magnifying-glass text-muted"></i></span>
+                            <input type="text" name="keyword" class="form-control" placeholder="Search students by full name, registration number, email, or course...">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select name="department" class="form-select">
+                            <option value="">All Departments</option>
+                            <option th:each="dept : ${stats.departmentCounts}"
+                                    th:value="${dept.department}"
+                                    th:text="${dept.department}">Department</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2 d-grid">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="row g-4">
+                <!-- Department Breakdown -->
+                <div class="col-lg-5">
+                    <div class="panel-card h-100">
+                        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="h6 fw-bold mb-0">Department Distribution</h2>
+                                <span class="text-muted small">Students grouped by department</span>
+                            </div>
+                            <i class="fa-solid fa-chart-bar text-primary"></i>
+                        </div>
+                        <div class="p-3">
+                            <div th:if="${#lists.isEmpty(stats.departmentCounts)}" class="text-center py-4 text-muted">
+                                <i class="fa-regular fa-folder-open fa-2x mb-2"></i>
+                                <p class="mb-0 small">No department statistics available yet.</p>
+                            </div>
+
+                            <div th:each="dept : ${stats.departmentCounts}" class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-1 small">
+                                    <a th:href="@{/students(department=${dept.department})}"
+                                       class="fw-semibold text-decoration-none text-dark"
+                                       th:text="${dept.department}">Computer Science</a>
+                                    <span class="text-muted">
+                                        <strong th:text="${dept.count}">0</strong>
+                                        (<span th:text="${dept.percentage}">0</span>%)
+                                    </span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-primary"
+                                         role="progressbar"
+                                         th:style="'width: ' + ${dept.percentage} + '%'"
+                                         th:aria-valuenow="${dept.percentage}"
+                                         aria-valuemin="0"
+                                         aria-valuemax="100"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recently Registered Students -->
+                <div class="col-lg-7">
+                    <div class="panel-card h-100">
+                        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+                            <div>
+                                <h2 class="h6 fw-bold mb-0">Recently Registered Students</h2>
+                                <span class="text-muted small">Latest 5 enrollments from MySQL</span>
+                            </div>
+                            <a th:href="@{/students}" class="btn btn-sm btn-outline-secondary">View All</a>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0">
+                                <thead>
+                                <tr>
+                                    <th>Student</th>
+                                    <th>Reg. No</th>
+                                    <th>Department</th>
+                                    <th class="text-end">Action</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${#lists.isEmpty(stats.recentStudents)}">
+                                    <td colspan="4" class="text-center py-4 text-muted small">
+                                        No students registered yet. <a th:href="@{/students/new}">Add the first student</a>.
+                                    </td>
+                                </tr>
+                                <tr th:each="student : ${stats.recentStudents}">
+                                    <td>
+                                        <div class="d-flex align-items-center gap-2">
+                                            <span class="student-avatar" th:text="${student.initials}">AS</span>
+                                            <div>
+                                                <div class="fw-semibold small" th:text="${student.fullName}">Aarav Sharma</div>
+                                                <div class="text-muted" style="font-size: 0.75rem;" th:text="${student.email}">email</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td><span class="reg-badge" th:text="${student.registrationNumber}">REG-001</span></td>
+                                    <td><span class="dept-pill" th:text="${student.department}">Computer Science</span></td>
+                                    <td class="text-end">
+                                        <a th:href="@{/students/{id}(id=${student.id})}" class="btn btn-sm btn-outline-primary">
+                                            Details
+                                        </a>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>

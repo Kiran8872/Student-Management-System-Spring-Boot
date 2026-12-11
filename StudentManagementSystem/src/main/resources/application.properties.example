@@ -1,0 +1,24 @@
+# Example Application Configuration
+# Copy to application.properties or provide values via environment variables before running.
+
+spring.application.name=edutrack-student-management-system
+server.port=8080
+
+# MySQL Database Configuration
+spring.datasource.url=jdbc:mysql://localhost:3306/studentdb?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+spring.datasource.username=your_mysql_username
+spring.datasource.password=your_mysql_password
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# JPA & Hibernate
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.open-in-view=false
+spring.jpa.properties.hibernate.format_sql=true
+
+# Security Credentials (do not commit real credentials)
+app.security.admin.username=your_admin_username
+app.security.admin.password=your_strong_admin_password
+
+# Seed sample students on first startup when table is empty
+app.seed.enabled=true

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Error')}"></head>
+<body class="bg-light d-flex align-items-center justify-content-center min-vh-100 p-3">
+
+<div class="panel-card p-5 text-center" style="max-width: 500px; width: 100%;">
+    <div class="stat-icon-box bg-soft-amber mx-auto mb-3" style="width: 64px; height: 64px; font-size: 1.6rem;">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+    </div>
+    <div class="text-muted small fw-bold mb-1"
+         th:text="'HTTP ' + (${statusCode} != null ? ${statusCode} : (${status} != null ? ${status} : 'Error'))">Error</div>
+    <h1 class="h4 fw-bold mb-2" th:text="${errorTitle} ?: 'Unable to Complete Request'">Something Went Wrong</h1>
+    <p class="text-muted small mb-4" th:text="${errorMessage} ?: 'The requested resource could not be found or an unexpected error occurred.'">
+        Error details
+    </p>
+    <div class="d-flex justify-content-center gap-2">
+        <a th:href="@{/dashboard}" class="btn btn-primary btn-sm px-3">
+            <i class="fa-solid fa-chart-pie me-1"></i>Dashboard
+        </a>
+        <a th:href="@{/students}" class="btn btn-outline-secondary btn-sm px-3">
+            <i class="fa-solid fa-users me-1"></i>Student Directory
+        </a>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: scripts}"></div>
+</body>
+</html>
