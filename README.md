@@ -344,6 +344,13 @@ Test coverage includes:
 - `SecurityAndFunctionalIntegrationTest`: End-to-end `@SpringBootTest` + `MockMvc` tests covering BCrypt hashing, unauthorized route blocking, CSRF enforcement, login/logout session invalidation, MVC CRUD, search/pagination, duplicate registration handling, and REST API CRUD/error responses.
 - `StudentManagementSystemApplicationTests`: Full `@SpringBootTest` context load verification.
 
+### Live MySQL Verification
+
+Verified live against **MySQL Community Server (26.10.0)** on `localhost:3306` (`studentdb`):
+- Hibernate DDL generated the `students` table (`BIGINT AUTO_INCREMENT` PK, `UNIQUE` `registration_number`, and indexes on `department` and `full_name`).
+- `DataSeeder` populated 6 initial student records on startup.
+- Verified end-to-end `POST` (create), `409` duplicate registration rejection, `PUT` (update), `GET /search`, and `DELETE` against real MySQL persistence.
+
 ---
 
 ## 13. Future Improvements
