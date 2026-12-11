@@ -191,6 +191,8 @@ app.security.admin.password=your_strong_admin_password
 app.seed.enabled=true
 ```
 
+> **Production Database Security:** The default `DB_URL` uses `useSSL=false` for local development convenience. For remote or production MySQL deployments, override `DB_URL` with `sslMode=REQUIRED` (or `useSSL=true`) to encrypt database traffic.
+
 ### Supported Environment Variables
 
 | Variable | Default | Description |
@@ -312,6 +314,9 @@ curl -X DELETE http://localhost:8080/api/students/1 -u your_admin_username:your_
 
 ### Student Directory
 ![EduTrack Student Directory](docs/screenshots/students.png)
+
+### Register / Edit Student Form
+![EduTrack Student Form](docs/screenshots/student-form.png)
 
 ### Student Profile Details
 ![EduTrack Student Profile](docs/screenshots/student-details.png)
