@@ -20,5 +20,5 @@ spring.jpa.properties.hibernate.format_sql=true
 app.security.admin.username=your_admin_username
 app.security.admin.password=your_strong_admin_password
 
-# Seed sample students on first startup when table is empty
-app.seed.enabled=true
+# Seed sample students on first startup when table is empty (optional)
+app.seed.enabled=false

@@ -188,7 +188,7 @@ spring.jpa.open-in-view=false
 
 app.security.admin.username=your_admin_username
 app.security.admin.password=your_strong_admin_password
-app.seed.enabled=true
+app.seed.enabled=false
 ```
 
 > **Production Database Security:** The default `DB_URL` uses `useSSL=false` for local development convenience. For remote or production MySQL deployments, override `DB_URL` with `sslMode=REQUIRED` (or `useSSL=true`) to encrypt database traffic.
@@ -203,7 +203,7 @@ app.seed.enabled=true
 | `DB_PASSWORD` | *(required)* | MySQL password (must be explicitly configured) |
 | `APP_ADMIN_USERNAME` | *(required)* | Admin login username (no default fallback) |
 | `APP_ADMIN_PASSWORD` | *(required)* | Admin login password (BCrypt-encoded at startup; no default fallback) |
-| `APP_SEED_ENABLED` | `true` | Seeds 6 sample students only if `students` table is empty |
+| `APP_SEED_ENABLED` | `false` | Set to `true` to seed 6 sample students if `students` table is empty |
 
 ---
 
